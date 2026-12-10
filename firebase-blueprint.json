@@ -1,0 +1,341 @@
+{
+  "entities": {
+    "ClinicSettings": {
+      "title": "ClinicSettings",
+      "description": "Publicly readable clinic configuration managed by Admin (no PII).",
+      "type": "object",
+      "properties": {
+        "doctorName": { "type": "string", "maxLength": 120 },
+        "specialty": { "type": "string", "maxLength": 120 },
+        "specialtyUr": { "type": "string", "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 160 },
+        "landmark": { "type": "string", "maxLength": 160 },
+        "exactAddress": { "type": "string", "maxLength": 240 },
+        "phone": { "type": "string", "maxLength": 60 },
+        "whatsapp": { "type": "string", "maxLength": 60 },
+        "email": { "type": "string", "maxLength": 120 },
+        "qualifications": { "type": "string", "maxLength": 300 },
+        "experience": { "type": "string", "maxLength": 200 },
+        "bio": { "type": "string", "maxLength": 2000 },
+        "bioUr": { "type": "string", "maxLength": 2000 },
+        "doctorMessage": { "type": "string", "maxLength": 1000 },
+        "doctorMessageUr": { "type": "string", "maxLength": 1000 },
+        "availabilityOverride": { "type": "string", "enum": ["auto", "open", "closed", "on_leave", "temporarily_closed"] },
+        "availabilityNote": { "type": "string", "maxLength": 240 },
+        "consultationFeeLabel": { "type": "string", "maxLength": 120 },
+        "followUpFeeLabel": { "type": "string", "maxLength": 120 },
+        "newbornFeeLabel": { "type": "string", "maxLength": 120 },
+        "vaccinationFeeLabel": { "type": "string", "maxLength": 120 },
+        "onlineFeeLabel": { "type": "string", "maxLength": 120 },
+        "emergencyFeeLabel": { "type": "string", "maxLength": 120 },
+        "followUpValidityDays": { "type": "number" },
+        "consultationFeeAmount": { "type": "number" },
+        "insuranceStatusNote": { "type": "string", "maxLength": 500 },
+        "weeklySchedule": { "type": "array" },
+        "holidays": { "type": "array" },
+        "paymentMethods": { "type": "array" },
+        "mapCoordinatesNote": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["doctorName", "specialty", "location", "landmark", "availabilityOverride", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private parent/patient account profile (PII strictly isolated to owner or staff).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 240 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "ur"] },
+        "consentGiven": { "type": "boolean" },
+        "whatsappOptIn": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "preferredLanguage", "consentGiven", "createdAt", "updatedAt"]
+    },
+    "StaffRole": {
+      "title": "StaffRole",
+      "description": "RBAC role assignment managed strictly by Admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 120 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "doctor", "receptionist"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt"]
+    },
+    "ChildProfile": {
+      "title": "ChildProfile",
+      "description": "Child medical profile owned by a parent and accessible to clinical staff.",
+      "type": "object",
+      "properties": {
+        "parentUid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "dob": { "type": "string", "maxLength": 20 },
+        "gender": { "type": "string", "enum": ["male", "female", "unspecified"] },
+        "bloodGroup": { "type": "string", "maxLength": 16 },
+        "allergies": { "type": "string", "maxLength": 400 },
+        "medicalHistory": { "type": "string", "maxLength": 1200 },
+        "doctorNotes": { "type": "string", "maxLength": 1500 },
+        "vaccinations": { "type": "array" },
+        "growthRecords": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentUid", "fullName", "dob", "gender", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Patient appointment and queue state.",
+      "type": "object",
+      "properties": {
+        "referenceCode": { "type": "string", "maxLength": 40 },
+        "parentUid": { "type": "string", "maxLength": 128 },
+        "parentName": { "type": "string", "maxLength": 120 },
+        "parentPhone": { "type": "string", "maxLength": 40 },
+        "parentEmail": { "type": "string", "maxLength": 120 },
+        "relationship": { "type": "string", "maxLength": 40 },
+        "childId": { "type": "string", "maxLength": 128 },
+        "childName": { "type": "string", "maxLength": 120 },
+        "childDob": { "type": "string", "maxLength": 20 },
+        "childGender": { "type": "string", "enum": ["male", "female", "unspecified"] },
+        "patientType": { "type": "string", "enum": ["new", "existing"] },
+        "serviceId": { "type": "string", "maxLength": 80 },
+        "serviceTitle": { "type": "string", "maxLength": 140 },
+        "appointmentDate": { "type": "string", "maxLength": 20 },
+        "timeSlot": { "type": "string", "maxLength": 32 },
+        "reason": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "feeAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "paymentStatus": { "type": "string", "enum": ["pending", "proof_uploaded", "under_verification", "verified", "rejected", "refunded"] },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "arrived", "in_progress", "completed", "absent", "cancelled", "rescheduled"] },
+        "queueNumber": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceCode", "parentUid", "parentName", "parentPhone", "childName", "serviceId", "appointmentDate", "timeSlot", "paymentMethod", "paymentStatus", "status", "queueNumber", "createdAt", "updatedAt"]
+    },
+    "AppointmentSlot": {
+      "title": "AppointmentSlot",
+      "description": "Anonymized double-booking prevention lock keyed by date_timeSlot (no PII).",
+      "type": "object",
+      "properties": {
+        "slotKey": { "type": "string", "maxLength": 64 },
+        "appointmentDate": { "type": "string", "maxLength": 20 },
+        "timeSlot": { "type": "string", "maxLength": 32 },
+        "appointmentId": { "type": "string", "maxLength": 128 },
+        "parentUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slotKey", "appointmentDate", "timeSlot", "appointmentId", "parentUid", "createdAt"]
+    },
+    "PaymentSubmission": {
+      "title": "PaymentSubmission",
+      "description": "Payment record and manual proof submission requiring staff verification.",
+      "type": "object",
+      "properties": {
+        "appointmentId": { "type": "string", "maxLength": 128 },
+        "appointmentRef": { "type": "string", "maxLength": 40 },
+        "parentUid": { "type": "string", "maxLength": 128 },
+        "parentName": { "type": "string", "maxLength": 120 },
+        "childName": { "type": "string", "maxLength": 120 },
+        "method": { "type": "string", "maxLength": 40 },
+        "amount": { "type": "number" },
+        "transactionId": { "type": "string", "maxLength": 100 },
+        "transactionDate": { "type": "string", "maxLength": 30 },
+        "proofImageData": { "type": "string", "maxLength": 350000 },
+        "status": { "type": "string", "enum": ["pending", "proof_uploaded", "under_verification", "verified", "rejected", "refunded", "failed"] },
+        "verificationNotes": { "type": "string", "maxLength": 500 },
+        "verifiedBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appointmentId", "appointmentRef", "parentUid", "parentName", "childName", "method", "amount", "status", "createdAt", "updatedAt"]
+    },
+    "Prescription": {
+      "title": "Prescription",
+      "description": "Clinical prescription issued strictly by Doctor or Admin.",
+      "type": "object",
+      "properties": {
+        "appointmentId": { "type": "string", "maxLength": 128 },
+        "childId": { "type": "string", "maxLength": 128 },
+        "parentUid": { "type": "string", "maxLength": 128 },
+        "parentName": { "type": "string", "maxLength": 120 },
+        "childName": { "type": "string", "maxLength": 120 },
+        "childAge": { "type": "string", "maxLength": 40 },
+        "date": { "type": "string", "maxLength": 20 },
+        "assessment": { "type": "string", "maxLength": 1000 },
+        "medicines": { "type": "array" },
+        "advice": { "type": "string", "maxLength": 1000 },
+        "followUpDate": { "type": "string", "maxLength": 20 },
+        "issuedByUid": { "type": "string", "maxLength": 128 },
+        "doctorName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["childId", "parentUid", "childName", "date", "assessment", "medicines", "issuedByUid", "doctorName", "createdAt"]
+    },
+    "ClinicService": {
+      "title": "ClinicService",
+      "description": "Pediatric medical service managed by Admin.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 80 },
+        "order": { "type": "number" },
+        "title": { "type": "string", "maxLength": 140 },
+        "titleUr": { "type": "string", "maxLength": 180 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "summaryUr": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "descriptionUr": { "type": "string", "maxLength": 2000 },
+        "includes": { "type": "array" },
+        "whenToSeek": { "type": "array" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "order", "title", "titleUr", "summary", "published", "updatedAt"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Doctor-reviewed child health article.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 180 },
+        "titleUr": { "type": "string", "maxLength": 220 },
+        "category": { "type": "string", "maxLength": 60 },
+        "excerpt": { "type": "string", "maxLength": 400 },
+        "content": { "type": "string", "maxLength": 6000 },
+        "contentUr": { "type": "string", "maxLength": 6000 },
+        "author": { "type": "string", "maxLength": 120 },
+        "publishedAt": { "type": "string", "maxLength": 30 },
+        "published": { "type": "boolean" }
+      },
+      "required": ["slug", "title", "category", "excerpt", "content", "author", "publishedAt", "published"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Categorized clinic FAQ entry.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "maxLength": 60 },
+        "question": { "type": "string", "maxLength": 300 },
+        "questionUr": { "type": "string", "maxLength": 400 },
+        "answer": { "type": "string", "maxLength": 1500 },
+        "answerUr": { "type": "string", "maxLength": 1500 },
+        "order": { "type": "number" }
+      },
+      "required": ["category", "question", "answer", "order"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Parent testimonial requiring admin approval before public display.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "parentName": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 800 },
+        "approved": { "type": "boolean" },
+        "consentToPublish": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "parentName", "rating", "comment", "approved", "consentToPublish", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Contact or insurance inquiry submitted by a visitor.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 120 },
+        "inquiryType": { "type": "string", "enum": ["contact", "insurance"] },
+        "message": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["new", "reviewed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "name", "phone", "inquiryType", "message", "status", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable staff action audit trail.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 120 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetCollection": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetCollection", "targetId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/clinicSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/ClinicSettings" },
+      "description": "Clinic public settings and live schedule configuration."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Parent PII and language preferences."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/StaffRole" },
+      "description": "Staff RBAC roles (admin, doctor, receptionist)."
+    },
+    "/children/{childId}": {
+      "schema": { "$ref": "#/entities/ChildProfile" },
+      "description": "Child profiles, vaccinations, and growth measurements."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Appointments and turn queue records."
+    },
+    "/appointmentSlots/{slotKey}": {
+      "schema": { "$ref": "#/entities/AppointmentSlot" },
+      "description": "Double-booking guard lock documents."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentSubmission" },
+      "description": "Consultation payments and proof verification."
+    },
+    "/prescriptions/{prescriptionId}": {
+      "schema": { "$ref": "#/entities/Prescription" },
+      "description": "Doctor-issued digital prescriptions."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ClinicService" },
+      "description": "Pediatric clinic services."
+    },
+    "/blogPosts/{postId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Health education articles."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Categorized clinic FAQs."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Moderated parent reviews."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact and insurance inquiries."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable staff audit trail."
+    }
+  }
+}

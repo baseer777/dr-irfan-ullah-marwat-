@@ -1,0 +1,6 @@
+{
+  "name": "Dr. Irfan Ullah Marwat — Pediatric Clinic",
+  "description": "Dedicated pediatric clinic website, online appointment booking, parent portal, child health tools, and clinic management system for Dr. Irfan Ullah Marwat (Children Specialist) in Gulshan, D.I. Khan, Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
